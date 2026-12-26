@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { createAuthLimiter } from './middleware/rateLimit.js';
+import { healthCheck, noStore } from './middleware/hosting.js';
 import { apiRoutes } from './routes/index.js';
 
 const frontendBuild = fileURLToPath(new URL('../../frontend/dist', import.meta.url));
@@ -22,6 +23,8 @@ export function createApp({ authAttemptLimit = 10 } = {}) {
   app.use(express.json({ limit: '50kb' }));
   app.use(cookieParser());
 
+  app.use('/api', noStore);
+  app.get('/api/health', healthCheck);
   app.use(['/api/auth/login', '/api/auth/register'], createAuthLimiter(authAttemptLimit));
   app.use('/api', apiRoutes);
   app.use('/api', notFound);

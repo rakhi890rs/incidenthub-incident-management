@@ -41,7 +41,7 @@ Engineers can read every incident, not just their own. During an outage the whol
 
 More are in [docs/screenshots](docs/screenshots). They show the sample data from `npm run seed:demo`.
 
-**Live demo:** not deployed yet.
+**Live demo:** not deployed yet. The setup is ready and described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Technology
 
@@ -113,6 +113,7 @@ Open http://localhost:5173.
 | `JWT_SECRET` | Signs login sessions, at least 32 characters |
 | `JWT_EXPIRES_IN_HOURS` | Session length, 8 by default |
 | `CLIENT_ORIGIN` | Address of the React app, used for CORS |
+| `COOKIE_SAME_SITE` | `lax` by default. `none` only if the browser calls the API on another domain |
 | `TRUST_PROXY` | Number of proxies in front of the server, 0 by default |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The first admin account |
 | `DEMO_PASSWORD` | Password for the sample engineers |
@@ -121,7 +122,9 @@ If the backend doesn't use port 4000, copy `frontend/.env.example` to `frontend/
 
 ### Production
 
-Run `npm run build` in `frontend`, then start the backend with `NODE_ENV=production`. Express serves the built React app and the API from one address. Use HTTPS, because the login cookie is marked `Secure`.
+The project is set up for MongoDB Atlas, Render (backend) and Vercel (frontend). [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) has every step. Vercel passes `/api` requests on to Render, so the browser sees one site and the login cookie works in every browser.
+
+It can also run on a single server: run `npm run build` in `frontend`, then start the backend with `NODE_ENV=production` behind HTTPS. Express then serves the built React app too.
 
 ## Testing
 
@@ -130,13 +133,14 @@ cd backend && npm test
 cd frontend && npm run lint
 ```
 
-The 34 backend tests send real HTTP requests to the app and use a temporary MongoDB replica set, so transactions and unique indexes are tested as they really behave. They cover:
+The 38 backend tests send real HTTP requests to the app and use a temporary MongoDB replica set, so transactions and unique indexes are tested as they really behave. They cover:
 
 - registration, login, forged cookies and login rate limiting
 - what each role can and can't do
 - every workflow rule, including two people changing the same incident at once
 - timeline order, and undoing a change when its timeline entry can't be saved
 - search, filters, pagination and dashboard calculations
+- the health check, caching and CORS settings used in production
 
 There are no automated frontend tests. The main workflows were checked in Chromium at desktop and phone sizes.
 
@@ -180,7 +184,8 @@ React page → api/client.js → Express route → middleware → controller →
 │   ├── pages/
 │   ├── routes/            login and admin guards
 │   └── utils/
-└── docs/
+├── docs/
+└── render.yaml            backend settings for Render
 ```
 
 ### Database
@@ -217,10 +222,11 @@ All of these are enforced in `backend/src/services/incidentService.js`:
 
 ## API
 
-All paths start with `/api`. Everything except register, login and logout needs a logged-in user.
+All paths start with `/api`. Everything except the health check, register, login and logout needs a logged-in user.
 
 | Method | Path | Who | Purpose |
 |---|---|---|---|
+| GET | `/health` | Anyone | Whether the API and database are working |
 | POST | `/auth/register` | Anyone | Create an engineer account |
 | POST | `/auth/login` | Anyone | Log in |
 | POST | `/auth/logout` | Anyone | Clear the login cookie |
@@ -248,14 +254,15 @@ All paths start with `/api`. Everything except register, login and logout needs 
 { "success": false, "message": "An engineer must be assigned before investigation" }
 ```
 
-Invalid input also returns an `errors` list naming each field. Status codes: 200, 201, 400 (invalid input), 401 (not logged in), 403 (not allowed), 404, 409 (duplicate or not allowed in the current state), 413 (request too large), 429 (too many attempts) and 500.
+Invalid input also returns an `errors` list naming each field. Status codes: 200, 201, 400 (invalid input), 401 (not logged in), 403 (not allowed), 404, 409 (duplicate or not allowed in the current state), 413 (request too large), 429 (too many attempts), 500, and 503 (database not connected).
 
 ## Known limitations
 
 - Service health is set by an admin. The app doesn't monitor real servers.
 - There is no password reset, email notification or page for managing users.
 - Logging out clears the cookie, but a stolen copy of it would work until it expires.
-- Login attempts are counted in memory, so the count resets on restart and isn't shared between servers.
+- Opening a page number that doesn't exist, such as `/incidents?page=99`, shows an empty list with no way back.
+- Login attempts are limited per address and email together, and counted in memory, so the count resets on restart and isn't shared between servers.
 - Title search checks titles one by one. A very large database would need a text index.
 - Lists don't update by themselves. Refresh to see a teammate's changes.
 
@@ -266,11 +273,18 @@ Invalid input also returns an `errors` list naming each field. Status codes: 200
 - Automated frontend tests
 - Automatic health checks for services
 
-## AI-assisted development
+## AI-assisted development experience
 
-<!-- TODO before submitting: complete docs/CODE0_LOG.md, summarise 3–5 real
-     activities here, edit the Claude line so it is accurate, then delete this comment. -->
+**Claude** wrote the initial version of the application, its tests, the deployment settings and the documentation, working from my requirements.
 
-**Code0:** see [docs/CODE0_LOG.md](docs/CODE0_LOG.md).
+**Code0** is the tool this assessment asks for. I plan to use it to understand the architecture, review security, find missing tests, improve a component and debug a real defect.
 
-**Claude:** used to write the initial version of the application, tests and documentation from my requirements.
+| Code0 activity | Status |
+|---|---|
+| Trace how an incident is resolved | Pending |
+| Review login and permissions | Pending |
+| Find and write a missing test | Pending |
+| Improve a React component | Pending |
+| Debug the out-of-range page | Pending |
+
+No Code0 activity has been completed yet. Each stays pending until I have done it and checked the result myself. The prompts are in [docs/CODE0_GUIDE.md](docs/CODE0_GUIDE.md), and the results will be in [docs/CODE0_LOG.md](docs/CODE0_LOG.md).

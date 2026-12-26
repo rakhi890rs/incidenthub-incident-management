@@ -9,7 +9,12 @@ const envSchema = z.object({
   MONGODB_URI: z.string().min(1, 'is required'),
   JWT_SECRET: z.string().min(32, 'must be at least 32 characters'),
   JWT_EXPIRES_IN_HOURS: z.coerce.number().positive().default(8),
-  CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
+  // A browser never sends a slash at the end of an origin, so one is removed.
+  CLIENT_ORIGIN: z
+    .url('must be a full address such as https://example.com')
+    .default('http://localhost:5173')
+    .transform((value) => value.replace(/\/+$/, '')),
+  COOKIE_SAME_SITE: z.enum(['lax', 'none']).default('lax'),
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
 });
 

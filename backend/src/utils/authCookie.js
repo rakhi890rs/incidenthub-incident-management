@@ -5,8 +5,11 @@ export const COOKIE_NAME = 'incidenthub_token';
 
 const cookieOptions = {
   httpOnly: true, // JavaScript in the browser cannot read it
-  sameSite: 'lax', // not sent with POST or PATCH requests from other websites
-  secure: env.isProduction, // HTTPS only in production
+  // 'lax': not sent with POST or PATCH requests from other websites.
+  // 'none': only for a frontend that calls the API on another domain directly.
+  sameSite: env.COOKIE_SAME_SITE,
+  // HTTPS only in production. Browsers also insist on it for 'none'.
+  secure: env.isProduction || env.COOKIE_SAME_SITE === 'none',
   path: '/',
 };
 

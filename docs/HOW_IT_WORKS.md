@@ -14,7 +14,7 @@ React never talks to MongoDB. It asks Express, and Express decides. Anyone can c
 
 ## 2. How the frontend reaches the backend
 
-In development, React runs on port 5173 and Express on 4000. The browser only calls `/api/...` on 5173, and Vite passes those requests on (see `proxy` in `vite.config.js`). To the browser it's all one site, so the login cookie simply works. In production, Express serves both.
+In development, React runs on port 5173 and Express on 4000. The browser only calls `/api/...` on 5173, and Vite passes those requests on (see `proxy` in `vite.config.js`). To the browser it's all one site, so the login cookie simply works. In production, Vercel does the same job and passes them on to Render.
 
 Every call lives in `frontend/src/api/client.js`. Pages use two hooks:
 

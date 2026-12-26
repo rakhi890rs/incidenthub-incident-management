@@ -2,7 +2,17 @@ import axios from 'axios'
 
 export const SESSION_EXPIRED = 'incidenthub:session-expired'
 
-const client = axios.create({ baseURL: '/api', withCredentials: true, timeout: 15000 })
+// Normally the API shares the page's own address: Vite passes /api on during
+// development, and Vercel does in production. Set VITE_API_URL only to call a
+// backend on another domain directly.
+const apiOrigin = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+
+const client = axios.create({
+  baseURL: `${apiOrigin}/api`,
+  withCredentials: true,
+  // Free hosting can take about a minute to wake up.
+  timeout: 90000,
+})
 
 // Every API call returns { message, data } on success, and throws an Error
 // with a readable message on failure, so pages never deal with Axios details.

@@ -1,23 +1,87 @@
 # Code0 development log
 
-<!-- Record only what really happened, while you do it. Copy the template for
-     each activity, aim for 3–5, and delete all comments before submitting. -->
+A record of real work done with Code0. An activity stays **Pending** until I have done it and checked the result. The planned tasks and prompts are in [CODE0_GUIDE.md](CODE0_GUIDE.md).
+
+**Status: 0 of 5 activities completed**
+
+| # | Activity | Type | Status | Date | Commit |
+|---|---|---|---|---|---|
+| 1 | Trace how an incident is resolved | Understanding | Pending | | |
+| 2 | Review login and permissions | Security review | Pending | | |
+| 3 | Find and write a missing test | Testing | Pending | | |
+| 4 | Improve a React component | Component development | Pending | | |
+| 5 | Debug the out-of-range page | Debugging | Pending | | |
+
+## Activity 1: Trace how an incident is resolved
+
+**Status:** Pending
+
+| | |
+|---|---|
+| **Task performed** | |
+| **Prompt used** | |
+| **How Code0 helped** | |
+| **What it got wrong or missed** | |
+| **What I verified myself** | |
+| **Final outcome** | |
+
+## Activity 2: Review login and permissions
+
+**Status:** Pending
+
+| | |
+|---|---|
+| **Task performed** | |
+| **Prompt used** | |
+| **How Code0 helped** | |
+| **What it got wrong or missed** | |
+| **What I verified myself** | |
+| **Final outcome** | |
+
+## Activity 3: Find and write a missing test
+
+**Status:** Pending
+
+| | |
+|---|---|
+| **Task performed** | |
+| **Prompt used** | |
+| **How Code0 helped** | |
+| **What it got wrong or missed** | |
+| **What I verified myself** | |
+| **Final outcome** | |
+
+## Activity 4: Improve a React component
+
+**Status:** Pending
+
+| | |
+|---|---|
+| **Task performed** | |
+| **Prompt used** | |
+| **How Code0 helped** | |
+| **What it got wrong or missed** | |
+| **What I verified myself** | |
+| **Final outcome** | |
+
+## Activity 5: Debug the out-of-range page
+
+**Status:** Pending
+
+| | |
+|---|---|
+| **Task performed** | |
+| **Prompt used** | |
+| **How Code0 helped** | |
+| **What it got wrong or missed** | |
+| **What I verified myself** | |
+| **Final outcome** | |
 
 <!--
-Ideas:
-1. Understand: ask Code0 to trace PATCH /api/incidents/:id/status, then check its answer against the code.
-2. Review: ask it to find weaknesses in middleware/auth.js, and test each claim yourself.
-3. Test: ask which cases the tests miss, then write one and run it.
-4. Build: add a page where admins list users and change roles (API, page and test).
-5. Debug: record any real bug you hit and how you found the cause.
-
-## Activity N: <short title>
-
-- **Date:**
-- **Task:**
-- **What I asked Code0:**
-- **How it helped:**
-- **What it got wrong or missed:**
-- **What I checked myself:** (code read, command run, result seen)
-- **Outcome:** (files changed, commit link)
+How to fill this in (delete this comment before submitting):
+- Three completed activities are enough. Delete the ones you didn't do.
+- "What I verified myself" needs evidence: a file you read, a command you ran, a result you saw.
+- If Code0 was wrong or no help, say so. That is a real result too.
+- Put real screenshots in docs/screenshots/code0/, with no secrets visible.
+- Update the table and the count at the top, then the README summary.
 -->

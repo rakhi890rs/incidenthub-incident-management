@@ -36,7 +36,7 @@ async function seedAdmin() {
 }
 
 try {
-  await connectDB(env.MONGODB_URI);
+  await connectDB(env.MONGODB_URI, env.MONGODB_DB_NAME);
   const admin = await seedAdmin();
   if (process.argv.includes('--demo')) await addDemoData(admin);
 } catch (error) {

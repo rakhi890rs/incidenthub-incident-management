@@ -110,6 +110,7 @@ Open http://localhost:5173.
 | `NODE_ENV` | `development` or `production` |
 | `PORT` | API port, 4000 by default |
 | `MONGODB_URI` | Connection string for a replica set |
+| `MONGODB_DB_NAME` | Database to use, `incidenthub` by default |
 | `JWT_SECRET` | Signs login sessions, at least 32 characters |
 | `JWT_EXPIRES_IN_HOURS` | Session length, 8 by default |
 | `CLIENT_ORIGIN` | Address of the React app, used for CORS |

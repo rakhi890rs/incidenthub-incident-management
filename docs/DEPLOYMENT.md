@@ -78,6 +78,7 @@ To set it up by hand instead, choose **New → Web Service** with these settings
 | `NODE_ENV` | `production` |
 | `NODE_VERSION` | `22` |
 | `MONGODB_URI` | The Atlas string |
+| `MONGODB_DB_NAME` | `incidenthub` |
 | `JWT_SECRET` | A new random value, not your local one (the README shows how to make it) |
 | `CLIENT_ORIGIN` | The Vercel address, once you have it |
 | `COOKIE_SAME_SITE` | `lax` |

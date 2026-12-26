@@ -7,6 +7,9 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
   MONGODB_URI: z.string().min(1, 'is required'),
+  // Named separately, because a connection string without a database name would
+  // silently use MongoDB's shared "test" database.
+  MONGODB_DB_NAME: z.string().min(1).default('incidenthub'),
   JWT_SECRET: z.string().min(32, 'must be at least 32 characters'),
   JWT_EXPIRES_IN_HOURS: z.coerce.number().positive().default(8),
   // A browser never sends a slash at the end of an origin, so one is removed.

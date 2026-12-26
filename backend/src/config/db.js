@@ -4,8 +4,8 @@ import { Service } from '../models/Service.js';
 import { Incident } from '../models/Incident.js';
 import { IncidentUpdate } from '../models/IncidentUpdate.js';
 
-export async function connectDB(uri) {
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 10_000 });
+export async function connectDB(uri, dbName) {
+  await mongoose.connect(uri, { dbName, serverSelectionTimeoutMS: 10_000 });
 
   // A standalone MongoDB server cannot run transactions. Stopping here is safer
   // than running and risking an incident change without its timeline entry.

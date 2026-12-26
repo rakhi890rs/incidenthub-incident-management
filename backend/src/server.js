@@ -4,8 +4,8 @@ import { connectDB } from './config/db.js';
 import { env } from './config/env.js';
 
 try {
-  await connectDB(env.MONGODB_URI);
-  console.log('Connected to MongoDB');
+  await connectDB(env.MONGODB_URI, env.MONGODB_DB_NAME);
+  console.log(`Connected to MongoDB database "${env.MONGODB_DB_NAME}"`);
 } catch (error) {
   console.error(`Could not connect to MongoDB: ${error.message}`);
   process.exit(1);

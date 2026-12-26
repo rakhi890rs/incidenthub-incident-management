@@ -29,7 +29,7 @@ export default function NewIncidentPage() {
       {services?.length === 0 && (
         <Card>
           <EmptyState
-            title="Add a service first"
+            title={isAdmin ? 'Add a service first' : 'No services to choose from yet'}
             action={isAdmin && <ButtonLink to="/manage/services">Manage services</ButtonLink>}
           >
             Every incident belongs to a service, and there are none yet.

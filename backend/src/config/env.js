@@ -18,6 +18,9 @@ const envSchema = z.object({
     .default('http://localhost:5173')
     .transform((value) => value.replace(/\/+$/, '')),
   COOKIE_SAME_SITE: z.enum(['lax', 'none']).default('lax'),
+  // Adds the admin and sample data when the server starts. Meant for hosting
+  // without a command line, where "npm run seed:demo" cannot be run.
+  SEED_ON_START: z.enum(['true', 'false']).default('false'),
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
 });
 

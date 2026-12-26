@@ -33,24 +33,18 @@ mongodb+srv://<user>:<password>@<cluster>.mongodb.net/incidenthub?retryWrites=tr
 
 Keep this string private. Atlas clusters are replica sets, so transactions work.
 
-## 2. Create the first accounts
+## 2. The first accounts
 
-Render's free plan has no shell, so do this from your computer.
+There is nothing to run. Render's free plan has no command line, so `render.yaml` sets `SEED_ON_START` to `true`. When the server starts, it adds the admin, sample engineers, services and incidents if they are missing. It never changes or deletes existing records.
 
-1. In your local `backend/.env`, temporarily set `MONGODB_URI` to the Atlas string. Keep `NODE_ENV=development`.
-2. Set `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Use a strong, new password, because this site will be public.
-3. Set `DEMO_PASSWORD` to a different new password.
-4. Run:
+Render makes up both passwords. After step 3, find them in Render under **Environment**:
 
-```bash
-cd backend
-npm install
-npm run seed:demo
-```
+| Account | Email | Password |
+|---|---|---|
+| Admin | `admin@example.com` | `ADMIN_PASSWORD` |
+| Engineers | `priya@example.com`, `arjun@example.com`, `neha@example.com` | `DEMO_PASSWORD` |
 
-5. Change `MONGODB_URI` back to the local address.
-
-You should see "Created admin" and "Added 5 services and 7 incidents". For an empty site, use `npm run seed` instead.
+Changing these settings later does not change the password of an account that already exists.
 
 ## 3. Render (backend)
 
@@ -82,7 +76,7 @@ To set it up by hand instead, choose **New → Web Service** with these settings
 | `COOKIE_SAME_SITE` | `lax` |
 | `TRUST_PROXY` | `1` |
 
-Don't set `PORT`, because Render provides it. Don't add the `ADMIN_*` or `DEMO_PASSWORD` values, because only the seed script uses them.
+Don't set `PORT`, because Render provides it. To add the first accounts, also set `SEED_ON_START` to `true`, `ADMIN_NAME`, `ADMIN_EMAIL`, and strong values for `ADMIN_PASSWORD` and `DEMO_PASSWORD`.
 
 ## 4. Vercel (frontend)
 
@@ -137,6 +131,7 @@ Then put the real address in the README and in `SUBMISSION_CHECKLIST.md`.
 | Render log: "Invalid environment settings" | The log names the variable to fix |
 | Render log: "Could not connect to MongoDB" | Wrong password, or `0.0.0.0/0` is missing in Atlas |
 | Render log: "does not support transactions" | `MONGODB_URI` isn't an Atlas cluster |
+| Dashboard is empty, or there are no services to choose | Look for "Sample data" or "Seeding failed" in the Render log |
 | Site opens, but says the server can't be reached | Check `/api/health` on Render first, then the address in `frontend/vercel.json` |
 | Login works, but a refresh logs you out | Check that the address starts with `https` and `VITE_API_URL` isn't set |
 

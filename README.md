@@ -92,7 +92,9 @@ npm run seed        # only the admin, from the ADMIN_* values
 npm run seed:demo   # or: the admin plus sample engineers, services and incidents
 ```
 
-The sample engineers are `priya@example.com` and `arjun@example.com`. Their password is your `DEMO_PASSWORD`.
+The sample data has 3 engineers, 5 services and 10 incidents. Both commands are safe to run again: they only add what is missing, and never change or delete existing records.
+
+The sample engineers are `priya@example.com`, `arjun@example.com` and `neha@example.com`. Their password is your `DEMO_PASSWORD`.
 
 **5. Run the app**, using one terminal for each
 
@@ -117,6 +119,7 @@ Open http://localhost:5173.
 | `JWT_EXPIRES_IN_HOURS` | Session length, 8 by default |
 | `CLIENT_ORIGIN` | Address of the React app, used for CORS |
 | `COOKIE_SAME_SITE` | `lax` by default. `none` only if the browser calls the API on another domain |
+| `SEED_ON_START` | `true` adds the admin and sample data when the server starts, if missing. `false` by default |
 | `TRUST_PROXY` | Number of proxies in front of the server, 0 by default |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The first admin account |
 | `DEMO_PASSWORD` | Password for the sample engineers |
@@ -136,10 +139,12 @@ cd backend && npm test
 cd frontend && npm run lint
 ```
 
-The 38 backend tests send real HTTP requests to the app and use a temporary MongoDB replica set, so transactions and unique indexes are tested as they really behave. They cover:
+The 54 backend tests send real HTTP requests to the app and use a temporary MongoDB replica set, so transactions and unique indexes are tested as they really behave. They cover:
 
 - registration, login, forged cookies and login rate limiting
 - what each role can and can't do
+- creating incidents as each role, with valid and invalid input
+- the sample data, including running it twice
 - every workflow rule, including two people changing the same incident at once
 - timeline order, and undoing a change when its timeline entry can't be saved
 - search, filters, pagination and dashboard calculations
@@ -173,10 +178,11 @@ React page → api/client.js → Express route → middleware → controller →
 │   │   ├── routes/
 │   │   ├── controllers/
 │   │   ├── services/      business rules
+│   │   ├── seed/          first admin and sample data
 │   │   ├── utils/
 │   │   ├── app.js         builds the Express app
 │   │   └── server.js      connects to MongoDB and starts it
-│   ├── scripts/           local database and seed data
+│   ├── scripts/           local database and seed commands
 │   └── tests/
 ├── frontend/src/
 │   ├── api/               every API call

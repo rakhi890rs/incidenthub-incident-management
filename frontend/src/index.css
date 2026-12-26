@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+/* Every colour in the app comes from here. Red, amber and green are kept for
+   severity and health, so they always mean something. */
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-canvas: #f3f4f0;
+  --color-surface: #ffffff;
+  --color-line: #dcdfd8;
+  --color-ink: #17201b;
+  --color-muted: #59635d;
+  --color-accent: #2b4c9b;
+  --color-signal: #f2b544;
+
+  --color-bad: #b3261e;
+  --color-bad-soft: #fbeae8;
+  --color-warn: #8f4b06;
+  --color-warn-soft: #fcf0dc;
+  --color-good: #1b6b44;
+  --color-good-soft: #e4f2ea;
+  --color-calm: #4a5a6a;
+  --color-calm-soft: #e9edf1;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(23 32 27 / 0.45);
+  }
+}

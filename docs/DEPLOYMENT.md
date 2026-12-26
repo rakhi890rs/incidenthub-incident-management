@@ -56,9 +56,7 @@ You should see "Created admin" and "Added 5 services and 7 incidents". For an em
 
 1. Create an account at [render.com](https://render.com) and connect GitHub.
 2. Choose **New → Blueprint** and select this repository. Render reads `render.yaml`.
-3. Enter the two values it asks for:
-   - `MONGODB_URI`: the Atlas string
-   - `CLIENT_ORIGIN`: `http://localhost:5173` for now
+3. Enter the Atlas string as `MONGODB_URI`.
 4. Apply it and wait for the service to go live.
 5. Copy its address, such as `https://<service>.onrender.com`, and open `/api/health` on it. You should see `"success":true`.
 
@@ -109,7 +107,7 @@ No environment variables are needed. Vercel's preview deployments use the same l
 
 ## 5. Connect the two
 
-In Render, open **Environment**, set `CLIENT_ORIGIN` to the exact Vercel address and save. Render restarts the service.
+Set `CLIENT_ORIGIN` in `render.yaml` to the exact Vercel address and push. Then open the Blueprint in Render and choose **Manual sync** if it hasn't updated by itself. If you set the service up by hand, change it under **Environment** instead.
 
 ## 6. Check the live site
 

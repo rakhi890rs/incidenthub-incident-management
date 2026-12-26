@@ -1,5 +1,6 @@
 # Render Blueprint for the backend. See docs/DEPLOYMENT.md.
-# "sync: false" means Render asks for the value, so it never enters the repository.
+# "sync: false" means Render asks for the value, so secrets never enter the
+# repository. CLIENT_ORIGIN is the public address of the frontend.
 services:
   - type: web
     name: incidenthub-api
@@ -26,4 +27,4 @@ services:
       - key: MONGODB_DB_NAME
         value: incidenthub
       - key: CLIENT_ORIGIN
-        sync: false
+        value: https://incidenthub-incident-management.vercel.app

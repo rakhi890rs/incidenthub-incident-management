@@ -20,13 +20,13 @@
 
 ## Pending: live demo
 
-- [ ] MongoDB Atlas: cluster, database user and network access
+- [x] MongoDB Atlas: cluster and network access
 - [ ] First accounts created in Atlas
-- [ ] Backend live on Render, with `/api/health` working
-- [ ] Frontend live on Vercel
+- [x] Backend live on Render, with `/api/health` working
+- [x] Frontend live on Vercel
 - [ ] `CLIENT_ORIGIN` set to the Vercel address
 - [ ] Every check in `DEPLOYMENT.md`, step 6, passes
-- [ ] Real demo link added to the README
+- [x] Real demo link added to the README
 
 ## Pending: before sending
 

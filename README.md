@@ -41,7 +41,9 @@ Engineers can read every incident, not just their own. During an outage the whol
 
 More are in [docs/screenshots](docs/screenshots). They show the sample data from `npm run seed:demo`.
 
-**Live demo:** not deployed yet. The setup is ready and described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+**Live demo:** https://incidenthub-incident-management.vercel.app
+
+The backend uses free hosting, which sleeps when nobody visits. The first load can take about a minute. The setup is described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Technology
 

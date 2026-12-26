@@ -82,19 +82,13 @@ Transactions need a **replica set**, which is MongoDB running in the mode that k
 | Validation on both sides | Fast feedback in the browser, safety on the server | Rules are written twice |
 | No delete for services | Their incidents would point to nothing | Old services stay in the list |
 
-## 8. Bugs found while testing in the browser
+## 8. Problems found and fixed
 
-**The page crashed after login.** `useEffect(() => window.scrollTo(0, 0))` returned the result of `scrollTo`. In newer browsers that's a Promise, and React expects a cleanup function or nothing. Adding braces fixed it (`AppLayout.jsx`).
+These came up during AI-assisted testing and deployment.
 
-**"Clear filters" left the old text in the search box.** The box keeps its own copy of the text and didn't notice when the URL changed. It now follows outside changes (`SearchBox` in `IncidentsPage.jsx`).
-
-## 9. Check your understanding
-
-Try to answer these without looking:
-
-1. What stops someone registering as an admin by adding `"role": "Admin"` to the request?
-2. An engineer skips the website and calls the API directly with Postman. What stops them resolving someone else's incident?
-3. What's the difference between 401, 403 and 409 here?
-4. Why is the average time to resolve calculated in MongoDB and not in React?
-5. What happens if the timeline entry fails to save?
-6. Why isn't the JWT in localStorage?
+| Problem | Cause | Fix |
+|---|---|---|
+| The page crashed after login | An effect returned the result of `scrollTo`, which is a Promise in newer browsers. React expects a cleanup function or nothing | Braces around the effect (`AppLayout.jsx`) |
+| "Clear filters" left text in the search box | The box keeps its own copy of the text and ignored changes to the URL | It now follows outside changes (`SearchBox` in `IncidentsPage.jsx`) |
+| The live app used the wrong database | A connection string without a database name makes MongoDB use one called `test` | The name is a separate setting, `MONGODB_DB_NAME` |
+| Nobody could report an incident on the live site | The database had no services to choose from | The server adds missing sample data at startup (`backend/src/seed/`) |

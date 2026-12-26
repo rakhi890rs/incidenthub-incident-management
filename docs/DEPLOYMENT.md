@@ -6,6 +6,15 @@
 | Backend | Render | `render.yaml` |
 | Frontend | Vercel | `frontend/vercel.json` |
 
+## Current deployment
+
+- **Site:** https://incidenthub-incident-management.vercel.app
+- **API:** https://incidenthub-api-a13y.onrender.com/api/health
+
+A push to `main` updates Vercel by itself. If Render doesn't pick it up, use **Manual Deploy → Deploy latest commit**. If `render.yaml` changed, use **Manual sync** on the Blueprint instead.
+
+## Set it up from scratch
+
 Do the steps in order, because each one needs an address from the step before. Button names on these sites change now and then, so look for the closest match.
 
 ## How login works across two hosts
@@ -23,7 +32,7 @@ The cookie stays `httpOnly`, `Secure` and `SameSite=Lax`. Local development work
 ## 1. MongoDB Atlas
 
 1. Create an account at [mongodb.com/atlas](https://www.mongodb.com/atlas) and create a **free** cluster. Choose AWS and Singapore if it's offered, because the backend runs in Singapore.
-2. Under **Database Access**, add a database user. Use a generated password with only letters and numbers, so it needs no special encoding in the address. Give it "Read and write to any database".
+2. Under **Database Access**, add a database user. Use a generated password with only letters and numbers, so it needs no special encoding in the address. Under **Specific Privileges**, choose `readWrite` on the database `incidenthub`, so this user can't reach other projects on the cluster.
 3. Under **Network Access**, add `0.0.0.0/0`. This lets Render connect from any of its addresses, so the strong password is what protects the database. For tighter access later, use the addresses under **Connect → Outbound** on your Render service, plus your own.
 4. On the cluster, choose **Connect → Drivers** and copy the connection string. Put in the password, and add `incidenthub` before the `?`:
 

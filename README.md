@@ -43,6 +43,10 @@ More are in [docs/screenshots](docs/screenshots). They show the sample data from
 
 **Live demo:** https://incidenthub-incident-management.vercel.app
 
+**API health check:** https://incidenthub-api-a13y.onrender.com/api/health
+
+Anyone can create an engineer account. For security, the admin login isn't published here.
+
 The backend uses free hosting, which sleeps when nobody visits. The first load can take about a minute. The setup is described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Technology
@@ -284,16 +288,16 @@ Invalid input also returns an `errors` list naming each field. Status codes: 200
 
 ## AI-assisted development experience
 
-**Claude** wrote the initial version of the application, its tests, the deployment settings and the documentation, working from my requirements.
+**Claude** wrote the initial version of the application, its tests, the deployment settings and the documentation, working from my requirements. It also helped fix problems found while testing and deploying.
 
-**Code0** is the tool this assessment asks for. I plan to use it to understand the architecture, review security, find missing tests, improve a component and debug a real defect.
+**Code0** is the tool this assessment asks for. I plan to use it for these activities:
 
 | Code0 activity | Status |
 |---|---|
-| Trace how an incident is resolved | Pending |
-| Review login and permissions | Pending |
+| Understand the architecture | Pending |
+| Review authentication and authorization | Pending |
+| Review the incident workflow rules | Pending |
 | Find and write a missing test | Pending |
-| Improve a React component | Pending |
-| Debug the out-of-range page | Pending |
+| Review a React component and fix a bug | Pending |
 
 No Code0 activity has been completed yet. Each stays pending until I have done it and checked the result myself. The prompts are in [docs/CODE0_GUIDE.md](docs/CODE0_GUIDE.md), and the results will be in [docs/CODE0_LOG.md](docs/CODE0_LOG.md).

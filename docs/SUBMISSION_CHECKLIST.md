@@ -1,36 +1,45 @@
 # Submission checklist
 
-## Completed
+Last checked on 26 December 2026.
 
-- [x] MERN application with login, roles, services, incidents, timeline and dashboard
-- [x] Validation and error handling
-- [x] 54 passing backend tests
-- [x] README with setup, architecture, API, screenshots and limitations
-- [x] Public GitHub repository with no secrets in it
-- [x] Code0 guide with five planned tasks
-- [x] Deployment settings for Render and Vercel, tested on one computer with the frontend and backend on separate addresses
+## Completed and verified
 
-## Pending: Code0
+**Code**
+- [x] 54 of 54 backend tests pass from a fresh install
+- [x] Frontend lint and production build pass
+- [x] No known vulnerabilities reported by `npm audit`
 
-- [ ] Install Code0 and add this repository
-- [ ] Complete at least three tasks from `CODE0_GUIDE.md`
-- [ ] Record each one in `CODE0_LOG.md`, and delete unused activities and the comment
-- [ ] Commit any resulting code changes separately
+**On a local copy, in a real browser**
+- [x] Admin and engineer login, and logout
+- [x] Both roles can create an incident
+- [x] Assign → Investigate → Resolve, with a root cause and resolution required
+- [x] Timeline, past fixes, search and filters
+- [x] No sideways scrolling at phone width
+
+**On the live site**
+- [x] Site, health check and database connection
+- [x] Dashboard, services and incidents come from MongoDB
+- [x] An engineer can create an incident
+- [x] An engineer can't create services, assign incidents, list users or change someone else's incident
+- [x] The login cookie can't be read by JavaScript, and API replies aren't cached
+
+**Repository**
+- [x] Public, with no `.env` files, secrets, `node_modules` or temporary files in its history
+- [x] README, API, architecture and deployment documents match the code
+
+## Completed but not independently verified
+
+- [ ] Admin login on the live site
+- [ ] The full Admin-to-Engineer workflow on the live site
+- [ ] Logged-in pages of the live site on a real phone
+- [ ] Safari and Firefox
+
+## Pending my personal action
+
+- [ ] Complete at least three Code0 tasks from [CODE0_GUIDE.md](CODE0_GUIDE.md)
+- [ ] Record them in [CODE0_LOG.md](CODE0_LOG.md), then delete unused activities and the comment
 - [ ] Update the Code0 part of the README
-
-## Pending: live demo
-
-- [x] MongoDB Atlas: cluster and network access
-- [ ] First accounts created in Atlas
-- [x] Backend live on Render, with `/api/health` working
-- [x] Frontend live on Vercel
-- [ ] `CLIENT_ORIGIN` set to the Vercel address
-- [ ] Every check in `DEPLOYMENT.md`, step 6, passes
-- [x] Real demo link added to the README
-
-## Pending: before sending
-
+- [ ] Test the live Admin-to-Engineer workflow
 - [ ] Ask Frigga where to submit, and whether using Claude alongside Code0 is acceptable
-- [ ] Be able to explain every part of the code (`HOW_IT_WORKS.md` helps)
-- [ ] Open the repository and the demo in a private window
-- [ ] Send the links before the deadline
+- [ ] Be able to explain every part of the code
+- [ ] Open the repository and the demo in a private window, then send both links

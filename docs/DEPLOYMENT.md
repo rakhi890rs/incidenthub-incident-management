@@ -4,7 +4,7 @@
 |---|---|---|
 | Database | MongoDB Atlas | The Atlas website |
 | Backend | Render | `render.yaml` |
-| Frontend | Vercel | `frontend/vercel.mjs` |
+| Frontend | Vercel | `frontend/vercel.json` |
 
 Do the steps in order, because each one needs an address from the step before. Button names on these sites change now and then, so look for the closest match.
 
@@ -88,6 +88,10 @@ Don't set `PORT`, because Render provides it. Don't add the `ADMIN_*` or `DEMO_P
 
 ## 4. Vercel (frontend)
 
+`frontend/vercel.json` has two rules. The first sends `/api` requests to the backend. The second sends every other address to React, so refreshing an inner page works.
+
+If your Render address is different from the one in that file, change it there and push before you continue.
+
 1. Create an account at [vercel.com](https://vercel.com) and connect GitHub.
 2. Choose **Add New → Project** and import this repository.
 3. Use these settings:
@@ -98,11 +102,10 @@ Don't set `PORT`, because Render provides it. Don't add the `ADMIN_*` or `DEMO_P
 | Framework | Vite |
 | Build command | `npm run build` |
 | Output directory | `dist` |
-| `BACKEND_URL` (environment variable) | The Render address, with nothing after `.onrender.com` |
 
 4. Deploy, then copy the main address, such as `https://<site>.vercel.app`.
 
-If `BACKEND_URL` is missing, the build stops and says so. After changing it, redeploy, because it's read during the build. Vercel's preview deployments use the same live backend and database.
+No environment variables are needed. Vercel's preview deployments use the same live backend and database.
 
 ## 5. Connect the two
 
@@ -133,18 +136,17 @@ Then put the real address in the README and in `SUBMISSION_CHECKLIST.md`.
 
 | What you see | Likely cause |
 |---|---|
-| Vercel build: "Set BACKEND_URL" | The variable is missing, or has something after `.onrender.com` |
 | Render log: "Invalid environment settings" | The log names the variable to fix |
 | Render log: "Could not connect to MongoDB" | Wrong password, or `0.0.0.0/0` is missing in Atlas |
 | Render log: "does not support transactions" | `MONGODB_URI` isn't an Atlas cluster |
-| Site opens, but says the server can't be reached | Check `/api/health` on Render first, then `BACKEND_URL` |
+| Site opens, but says the server can't be reached | Check `/api/health` on Render first, then the address in `frontend/vercel.json` |
 | Login works, but a refresh logs you out | Check that the address starts with `https` and `VITE_API_URL` isn't set |
 
 ## Alternative: call the backend directly
 
 The browser can also call Render without going through Vercel. **This isn't recommended**, because Safari and some private windows block the login cookie.
 
-- Vercel: set `VITE_API_URL` to the Render address, and keep `BACKEND_URL` set
+- Vercel: set `VITE_API_URL` to the Render address
 - Render: set `COOKIE_SAME_SITE` to `none`, and `CLIENT_ORIGIN` to the exact Vercel address
 
 Then redeploy both.
